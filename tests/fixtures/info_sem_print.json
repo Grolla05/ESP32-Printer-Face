@@ -1,0 +1,1 @@
+{"info":{"command":"get_version","module":[{"hw_ver":"AP05","name":"ota","sn":"00M00A000000000","sw_ver":"01.04.00.00"},{"hw_ver":"","name":"mc","sn":"","sw_ver":"00.00.30.00"}],"result":"success","sequence_id":"0"}}

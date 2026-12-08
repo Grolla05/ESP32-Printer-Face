@@ -1,0 +1,20 @@
+Estou dando uma carinha para a minha impressora 3D. 🤖
+
+A ideia: um ESP32 com uma tela OLED ao lado da Bambu Lab A1 que muda de expressão conforme o que a impressora está realmente fazendo.
+
+O que tem no projeto:
+• Conexão direta com a A1 por MQTT sobre TLS, na rede local
+• Estado lido do relatório da impressora: fase, progresso, camada, tempo restante e temperaturas
+• Máquina de humor: dormindo, ociosa, esquentando, concentrada, pausada, feliz, cancelada e erro
+• Parse de JSON com filtro, para o relatório gigante da impressora caber na RAM do ESP32
+• Lógica separada do hardware, com 31 testes automatizados (Unity) usando relatórios JSON reais da impressora
+• CI no GitHub Actions: roda os testes e compila o firmware para ESP32 a cada push
+• Esquemático no LTspice e documentação no GitHub
+
+O que mais me chamou atenção: a A1 só manda o que mudou depois da primeira mensagem, então o firmware precisa pedir o estado completo ao conectar e ir juntando os pedaços.
+
+Código, esquemático e lista de materiais no GitHub: https://github.com/Grolla05/ESP32-Printer-Face
+
+[adicionar foto/vídeo da montagem]
+
+#ESP32 #Arduino #IoT #Impressão3D #BambuLab #Embedded #EngenhariaDeControleEAutomação #Maker #Portfólio
