@@ -98,9 +98,11 @@ static void test_feliz_expira_apos_10_min() {
 
 static void test_feliz_sobrevive_overflow_do_millis() {
   EstadoA1 e = estado("FINISH");
-  e.fimEm = 0xFFFFFF00UL;                       // pouco antes de millis() virar
-  TEST_ASSERT_EQUAL(H_FELIZ, calcularHumor(e, true, 0x00001000UL));
-  TEST_ASSERT_EQUAL(H_OCIOSA, calcularHumor(e, true, 0xFFFFFF00UL + FELIZ_DURACAO_MS));
+  const uint32_t fim = 0xFFFFFF00u;               // pouco antes de millis() virar
+  e.fimEm = fim;
+  TEST_ASSERT_EQUAL(H_FELIZ, calcularHumor(e, true, 0x00001000u));
+  const uint32_t expirou = static_cast<uint32_t>(fim + FELIZ_DURACAO_MS);  // dá a volta
+  TEST_ASSERT_EQUAL(H_OCIOSA, calcularHumor(e, true, expirou));
 }
 
 // ---------------------------------------------------------------- Cancelada / Erro
